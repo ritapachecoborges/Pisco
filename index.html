@@ -264,7 +264,7 @@
                         <div class="flex items-center justify-between mb-1 gap-1">
 						<label for="calc-glucose" class="block text-xs font-bold text-ink-700">Glicose Atual</label>
 						<div class="flex items-center gap-1">
-						<button type="button" id="btn-fetch-libre" onclick="fetchLibreGlucose()"
+						<button type="button" id="btn-fetch-libre" onclick="fetchLibreGlucose()fetchLibreGlucose()"
 						class="text-[10px] font-bold text-brand-600 bg-brand-50 hover:bg-brand-100 border border-brand-200 px-2 py-0.5 rounded-md transition flex items-center gap-1">
             <span>🔄 Sensor</span>
         </button>
@@ -4506,13 +4506,15 @@ async function fetchLibreGlucose() {
 
         // Guardar também na tabela glucose_readings do Supabase (se tiver sessão iniciada)
         if (typeof currentUser !== 'undefined' && currentUser) {
-            await sb.from('glucose_readings').insert({
-                user_id: currentUser.id,
-                value_mg_dl: value,
-                trend_arrow: arrow,
-                source: 'librelinkup',
-                recorded_at: new Date().toISOString()
-            }).catch(() => {});
+            try {
+                await sb.from('glucose_readings').insert({
+                    user_id: currentUser.id,
+                    value_mg_dl: value,
+                    trend_arrow: arrow,
+                    source: 'librelinkup',
+                    recorded_at: new Date().toISOString()
+                });
+            } catch (_) {}
         }
 
         showToast(`Sensor: ${value} mg/dL ${arrow}`, '🩸');
