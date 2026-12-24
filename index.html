@@ -1690,10 +1690,22 @@
         window.addEventListener('pagehide', () => { if (notesSaveTimer) saveNotesNow(); });
         document.addEventListener('visibilitychange', () => { if (document.hidden && notesSaveTimer) saveNotesNow(); });
 
-        function saveMealToStorage() { localStorage.setItem(STORAGE_KEYS.MEAL, JSON.stringify(appState.currentMeal)); }
-        function saveSettingsToStorage() { localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appState.settings)); }
-        function saveFoldersToStorage() { localStorage.setItem(STORAGE_KEYS.FOLDERS, JSON.stringify(appState.folders)); }
-        function saveBolusHistoryToStorage() { localStorage.setItem(STORAGE_KEYS.BOLUS_HISTORY, JSON.stringify(appState.bolusHistory)); }
+        function saveMealToStorage() {
+    localStorage.setItem(STORAGE_KEYS.MEAL, JSON.stringify(appState.currentMeal));
+    if (typeof syncToCloud === 'function' && currentUser) syncToCloud(false);
+}
+function saveSettingsToStorage() {
+    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appState.settings));
+    if (typeof syncToCloud === 'function' && currentUser) syncToCloud(false);
+}
+function saveFoldersToStorage() {
+    localStorage.setItem(STORAGE_KEYS.FOLDERS, JSON.stringify(appState.folders));
+    if (typeof syncToCloud === 'function' && currentUser) syncToCloud(false);
+}
+function saveBolusHistoryToStorage() {
+    localStorage.setItem(STORAGE_KEYS.BOLUS_HISTORY, JSON.stringify(appState.bolusHistory));
+    if (typeof syncToCloud === 'function' && currentUser) syncToCloud(false);
+}
 
         function fmt(num, decimals = 1) {
             return Number(num || 0).toFixed(decimals).replace('.', ',');
