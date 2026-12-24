@@ -261,15 +261,22 @@
                 <!-- Entradas Principais: Glicose e Hidratos de Carbono -->
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label for="calc-glucose" class="block text-xs font-bold text-ink-700">Glicose Atual</label>
-                            <span id="glucose-auto-saved-badge" class="hidden text-[10px] font-bold text-emerald-700 bg-emerald-700/10 px-1.5 py-0.5 rounded-md">✓ Registada</span>
-                        </div>
+                        <div class="flex items-center justify-between mb-1 gap-1">
+						<label for="calc-glucose" class="block text-xs font-bold text-ink-700">Glicose Atual</label>
+						<div class="flex items-center gap-1">
+						<button type="button" id="btn-fetch-libre" onclick="fetchLibreGlucose()"
+						class="text-[10px] font-bold text-brand-600 bg-brand-50 hover:bg-brand-100 border border-brand-200 px-2 py-0.5 rounded-md transition flex items-center gap-1">
+            <span>🔄 Sensor</span>
+        </button>
+        <span id="glucose-auto-saved-badge" class="hidden text-[10px] font-bold text-emerald-700 bg-emerald-700/10 px-1.5 py-0.5 rounded-md">✓</span>
+    </div>
+</div>
                         <div class="relative">
                             <input type="number" id="calc-glucose" inputmode="decimal" step="1" placeholder="100" oninput="recalculateBolus()" onchange="autoRecordBolusGlucose()"
                                    class="w-full bg-cream-100/70 border border-cream-200 rounded-2xl pl-3.5 pr-12 py-2.5 text-base font-extrabold text-ink-900 focus:outline-none focus:border-brand-500 focus:bg-white transition">
                             <span class="absolute right-3 top-3 text-[11px] font-semibold text-ink-400">mg/dL</span>
                         </div>
+						<p id="libre-status-line" class="hidden text-[10px] text-ink-500 mt-1 font-medium"></p>
                     </div>
 
                     <div>
@@ -4296,9 +4303,11 @@
         }
 
         window.addEventListener('DOMContentLoaded', initApp);
-		// =========================================================
+
+// =========================================================
 // INTEGRAÇÃO SUPABASE (CONTA & SINCRONIZAÇÃO)
 // =========================================================
+
 const SUPABASE_URL = 'https://ycdexgvdixgrgadnqizy.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_EEbbZ4HACpbKcA567FV3PA_yJbOdJw5';
 const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
@@ -4442,6 +4451,84 @@ localStorage.setItem = function(key, value) {
         updateAuthUI();
     }
 })();
+
+// Verificar sessão ativa ao abrir a app
+(async function initSupabaseAuth() {
+    if (!sb) return;
+    const { data } = await sb.auth.getSession();
+    if (data && data.session) {
+        currentUser = data.session.user;
+        updateAuthUI();
+    }
+})();
+
+// =========================================================
+// LEITURA AUTOMÁTICA DO SENSOR LIBRE 2 PLUS (SUPABASE EDGE)
+// =========================================================
+async function fetchLibreGlucose() {
+    if (!sb) {
+        showToast('Supabase não está ligado.', '⚠️');
+        return;
+    }
+
+    const btn = document.getElementById('btn-fetch-libre');
+    const statusLine = document.getElementById('libre-status-line');
+    const originalHTML = btn ? btn.innerHTML : '';
+
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳ A ler...</span>';
+    }
+
+    try {
+        const { data, error } = await sb.functions.invoke('libre-glucose', {
+            method: 'GET'
+        });
+
+        if (error) throw error;
+        if (!data || data.error) {
+            throw new Error(data?.error || 'Não foi possível ler o sensor.');
+        }
+
+        const value = Math.round(Number(data.value));
+        const input = document.getElementById('calc-glucose');
+        if (input && !Number.isNaN(value)) {
+            input.value = value;
+            if (typeof recalculateBolus === 'function') recalculateBolus();
+            if (typeof autoRecordBolusGlucose === 'function') autoRecordBolusGlucose();
+        }
+
+        const arrow = data.trendArrow || '';
+        if (statusLine) {
+            statusLine.textContent = `Libre 2 Plus: ${value} mg/dL ${arrow} (${data.timestamp || 'agora'})`;
+            statusLine.classList.remove('hidden');
+        }
+
+        // Guardar também na tabela glucose_readings do Supabase (se tiver sessão iniciada)
+        if (typeof currentUser !== 'undefined' && currentUser) {
+            await sb.from('glucose_readings').insert({
+                user_id: currentUser.id,
+                value_mg_dl: value,
+                trend_arrow: arrow,
+                source: 'librelinkup',
+                recorded_at: new Date().toISOString()
+            }).catch(() => {});
+        }
+
+        showToast(`Sensor: ${value} mg/dL ${arrow}`, '🩸');
+    } catch (err) {
+        showToast('Erro no sensor: ' + (err.message || err), '⚠️');
+        if (statusLine) {
+            statusLine.textContent = 'Erro ao ler sensor. Tenta novamente.';
+            statusLine.classList.remove('hidden');
+        }
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = originalHTML;
+        }
+    }
+}
     </script>
 </body>
 </html>
