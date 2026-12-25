@@ -4319,12 +4319,13 @@ const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE
 let currentUser = null;
 let autoSyncTimer = null;
 
-// Lista das chaves guardadas no localStorage que vão para a nuvem
+// Guarda TODAS as chaves da Pisco na nuvem (receitas, rótulos, plano alimentar, médias, notas, pastas e definições)
 function collectLocalState() {
     const payload = {};
     for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key && key.startsWith('contahc_')) {
+        // Ignora apenas a sessão interna do próprio Supabase
+        if (key && !key.startsWith('sb-')) {
             try { payload[key] = JSON.parse(localStorage.getItem(key)); }
             catch { payload[key] = localStorage.getItem(key); }
         }
@@ -4335,9 +4336,9 @@ function collectLocalState() {
 function applyCloudState(payload) {
     if (!payload || typeof payload !== 'object') return;
     Object.keys(payload).forEach(key => {
-        if (key.startsWith('contahc_')) {
+        if (!key.startsWith('sb-')) {
             const val = typeof payload[key] === 'string' ? payload[key] : JSON.stringify(payload[key]);
-            localStorage.setItem(key, val);
+            _origSetItem(key, val);
         }
     });
 }
@@ -4436,13 +4437,13 @@ async function syncFromCloud(notify = false) {
     }
 }
 
-// Sincronização automática sempre que algo é guardado localmente
+// Sincronização automática sempre que QUALQUER dado é guardado localmente
 const _origSetItem = localStorage.setItem.bind(localStorage);
 localStorage.setItem = function(key, value) {
     _origSetItem(key, value);
-    if (key && key.startsWith('contahc_') && currentUser) {
+    if (key && !key.startsWith('sb-') && currentUser) {
         clearTimeout(autoSyncTimer);
-        autoSyncTimer = setTimeout(() => syncToCloud(false), 1500);
+        autoSyncTimer = setTimeout(() => syncToCloud(false), 800);
     }
 };
 
