@@ -246,7 +246,7 @@
             <!-- ========================================================= -->
             <!-- ZONA DE CÁLCULO DE INSULINA                               -->
             <!-- ========================================================= -->
-            <div class="bg-cream-50 rounded-3xl p-4 shadow-xs border border-cream-200 space-y-4">
+            <<div class="bg-cream-50 rounded-3xl p-4 shadow-xs border border-cream-200 space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="text-sm font-bold text-ink-900 flex items-center gap-2">
                         <span class="w-6 h-6 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-extrabold">💉</span>
@@ -259,29 +259,28 @@
                 </div>
 
                 <!-- Entradas Principais: Glicose e Hidratos de Carbono -->
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-3 items-start">
                     <div>
-                        <div class="flex items-center justify-between mb-1 gap-1">
-						<label for="calc-glucose" class="block text-xs font-bold text-ink-700">Glicose Atual</label>
-						<div class="flex items-center gap-1">
-						<button type="button" id="btn-fetch-libre" onclick="fetchLibreGlucose()"
-						class="text-[10px] font-bold text-brand-600 bg-brand-50 hover:bg-brand-100 border border-brand-200 px-2 py-0.5 rounded-md transition flex items-center gap-1">
-            <span>🔄 Sensor</span>
-        </button>
-        <span id="glucose-auto-saved-badge" class="hidden text-[10px] font-bold text-emerald-700 bg-emerald-700/10 px-1.5 py-0.5 rounded-md">✓</span>
-    </div>
-</div>
+                        <div class="flex items-center justify-between mb-1 gap-1 min-h-[18px]">
+                            <label for="calc-glucose" class="block text-xs font-bold text-ink-700 whitespace-nowrap">Glicose Atual</label>
+                            <span id="glucose-auto-saved-badge" class="hidden text-[10px] font-bold text-emerald-700 bg-emerald-700/10 px-1.5 py-0.5 rounded-md shrink-0">✓</span>
+                        </div>
                         <div class="relative">
                             <input type="number" id="calc-glucose" inputmode="decimal" step="1" placeholder="100" oninput="recalculateBolus()" onchange="autoRecordBolusGlucose()"
                                    class="w-full bg-cream-100/70 border border-cream-200 rounded-2xl pl-3.5 pr-12 py-2.5 text-base font-extrabold text-ink-900 focus:outline-none focus:border-brand-500 focus:bg-white transition">
                             <span class="absolute right-3 top-3 text-[11px] font-semibold text-ink-400">mg/dL</span>
                         </div>
-						<p id="libre-status-line" class="hidden text-[10px] text-ink-500 mt-1 font-medium"></p>
+                        <button type="button" id="btn-fetch-libre" onclick="fetchLibreGlucose()"
+                                class="mt-1.5 w-full text-[11px] font-bold text-brand-600 bg-brand-50 hover:bg-brand-100 active:scale-[0.98] border border-brand-200 px-2.5 py-1.5 rounded-xl transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+                            <span>🔄</span>
+                            <span>Ler Sensor</span>
+                        </button>
+                        <p id="libre-status-line" class="hidden text-[10px] text-ink-500 mt-1 font-medium leading-snug"></p>
                     </div>
 
                     <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label for="calc-carbs" class="block text-xs font-bold text-ink-700">Hidratos (HC) total</label>
+                        <div class="flex items-center justify-between mb-1 min-h-[18px]">
+                            <label for="calc-carbs" class="block text-xs font-bold text-ink-700 whitespace-nowrap">Hidratos (HC) total</label>
                         </div>
                         <div class="relative">
                             <input type="number" id="calc-carbs" readonly tabindex="-1" placeholder="0.0"
