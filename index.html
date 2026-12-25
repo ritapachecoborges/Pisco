@@ -799,22 +799,34 @@
         <!-- ========================================================= -->
         <section id="tab-settings" class="tab-content hidden space-y-4">
             
-           <!-- Insulinas (Expansível, mantendo a curva Fiasp e Toujeo intacta) -->
-			<div class="bg-cream-50 rounded-3xl shadow-xs border border-cream-200 overflow-hidden">
-				<button type="button" onclick="toggleInsulinsPanel()" class="w-full p-5 flex items-center justify-between text-left active:bg-cream-100/60 transition">
-			<div>
-				<h3 class="font-bold text-base text-ink-900">Insulinas</h3>
-				<p class="text-xs text-ink-500 mt-0.5">Curva de resposta (Fiasp e Toujeo)</p>
-			</div>
-			<svg id="insulins-chevron" class="w-5 h-5 text-ink-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path>
-			</svg>
-			</button>
+          <!-- Insulinas (Expansível, mantendo Fiasp + Toujeo e curva original) -->
+            <div class="bg-cream-50 rounded-3xl shadow-xs border border-cream-200 overflow-hidden">
+                <button type="button" onclick="toggleInsulinsPanel()" class="w-full p-5 flex items-center justify-between text-left active:bg-cream-100/60 transition">
+                    <div>
+                        <h2 class="font-bold text-base text-ink-900">Insulinas</h2>
+                        <p id="insulins-summary" class="text-xs text-ink-500 mt-0.5">Toque para alterar bolus e basal</p>
+                    </div>
+                    <svg id="insulins-chevron" class="w-5 h-5 text-ink-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
 
-			<div id="insulins-panel" class="hidden px-5 pb-5 pt-2 border-t border-cream-200">
-				<!-- COLA AQUI O TEU BLOCO ORIGINAL DA CURVA FIASP E TOUJEO SEM ALTERAR NADA -->
-			</div>
-			</div>
+                <div id="insulins-panel" class="hidden px-5 pb-5 pt-3 border-t border-cream-200 space-y-3">
+                    <div>
+                        <label for="setting-bolus-insulin" class="block text-xs font-bold text-ink-700 mb-1">💉 Insulina bolus</label>
+                        <select id="setting-bolus-insulin" onchange="onInsulinSettingChange('bolus')"
+                                class="w-full bg-cream-100/70 border border-cream-200 rounded-xl px-3 py-2.5 text-sm font-bold text-ink-900 focus:outline-none focus:border-brand-500"></select>
+                        <p id="bolus-insulin-hint" class="text-[11px] text-ink-500 mt-1.5 leading-relaxed"></p>
+                    </div>
+                    <div>
+                        <label for="setting-basal-insulin" class="block text-xs font-bold text-ink-700 mb-1">🌙 Insulina basal</label>
+                        <select id="setting-basal-insulin" onchange="onInsulinSettingChange('basal')"
+                                class="w-full bg-cream-100/70 border border-cream-200 rounded-xl px-3 py-2.5 text-sm font-bold text-ink-900 focus:outline-none focus:border-brand-500"></select>
+                        <p id="basal-insulin-hint" class="text-[11px] text-ink-500 mt-1.5 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+			
 <!-- Conta & Sincronização Supabase -->
 <div class="bg-cream-50 rounded-3xl p-5 shadow-xs border border-cream-200 space-y-3">
     <div class="flex items-center justify-between gap-2">
@@ -1326,6 +1338,14 @@
                 }
             }
         };
+		
+		function toggleInsulinsPanel() {
+    const panel = document.getElementById('insulins-panel');
+    const chevron = document.getElementById('insulins-chevron');
+    if (!panel) return;
+    panel.classList.toggle('hidden');
+    if (chevron) chevron.classList.toggle('rotate-180');
+}
 
         // Fração de insulina ainda ativa passados t minutos (modelo exponencial, pico e duração em minutos)
         function insulinRemainingFraction(elapsedMin, peakMin, endMin) {
