@@ -4831,24 +4831,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 150);
 });
 
-// Ligar os modos ao arranque e a cada cálculo de bolus
-const _origRecalculateBolusModes = typeof recalculateBolus === 'function' ? recalculateBolus : null;
-if (_origRecalculateBolusModes) {
-    recalculateBolus = function() {
-        syncLegacySchedulesFromActiveMode();
-        return _origRecalculateBolusModes.apply(this, arguments);
-    };
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => {
-        ensureModesInitialized();
-        syncLegacySchedulesFromActiveMode();
-        renderModesUI();
-        if (typeof recalculateBolus === 'function') recalculateBolus();
-    }, 150);
-});
-
     </script>
 </body>
 </html>
