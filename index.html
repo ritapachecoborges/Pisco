@@ -827,47 +827,7 @@
                 </div>
             </div>
 			
-<!-- Conta & Sincronização Supabase -->
-<div class="bg-cream-50 rounded-3xl p-5 shadow-xs border border-cream-200 space-y-3">
-    <div class="flex items-center justify-between gap-2">
-        <div>
-            <h2 class="font-bold text-base text-ink-900">Conta & Sincronização</h2>
-            <p id="auth-status-text" class="text-xs text-ink-500 mt-0.5">Modo local (sem sessão iniciada)</p>
-        </div>
-        <span id="sync-badge" class="hidden text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-700/10 text-emerald-700">Sincronizado</span>
-    </div>
 
-    <!-- Formulário de Login / Registo -->
-    <div id="auth-logged-out-box" class="space-y-2.5">
-        <input type="email" id="auth-email" placeholder="O teu email"
-               class="w-full bg-cream-100/70 border border-cream-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-900 focus:outline-none focus:border-brand-500">
-        <input type="password" id="auth-password" placeholder="Palavra-passe (mín. 6 caracteres)"
-               class="w-full bg-cream-100/70 border border-cream-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-900 focus:outline-none focus:border-brand-500">
-        <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="piscoSignIn()" class="py-2.5 bg-brand-600 hover:bg-brand-700 text-cream-50 font-bold text-xs rounded-xl transition">
-                Iniciar Sessão
-            </button>
-            <button type="button" onclick="piscoSignUp()" class="py-2.5 bg-brand-50 hover:bg-brand-100 text-brand-600 border border-brand-200 font-bold text-xs rounded-xl transition">
-                Criar Conta
-            </button>
-        </div>
-    </div>
-
-    <!-- Área quando já está com sessão iniciada -->
-    <div id="auth-logged-in-box" class="hidden space-y-2.5">
-        <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="syncToCloud(true)" class="py-2.5 bg-brand-600 hover:bg-brand-700 text-cream-50 font-bold text-xs rounded-xl transition">
-                ↑ Enviar p/ Nuvem
-            </button>
-            <button type="button" onclick="syncFromCloud(true)" class="py-2.5 bg-brand-50 hover:bg-brand-100 text-brand-600 border border-brand-200 font-bold text-xs rounded-xl transition">
-                ↓ Atualizar da Nuvem
-            </button>
-        </div>
-        <button type="button" onclick="piscoSignOut()" class="w-full py-2 bg-cream-100 hover:bg-cream-200 text-ink-700 font-semibold text-xs rounded-xl transition">
-            Terminar Sessão
-        </button>
-    </div>
-</div>
             <!-- Parâmetros Gerais de Insulina (Alvo e DIA) -->
             <div class="bg-cream-50 rounded-3xl p-5 shadow-xs border border-cream-200 space-y-4">
                 <div>
@@ -925,94 +885,150 @@
          </div>
      </div
 	 
-            <!-- Cópia de Segurança (Exportar / Importar) -->
-            <div class="bg-cream-50 rounded-3xl p-5 shadow-xs border border-cream-200 space-y-4">
-                <div>
-                    <h3 class="font-bold text-base text-ink-900">Cópia de Segurança (Backup)</h3>
-                    <p class="text-xs text-ink-500 mt-0.5">Exporte um ficheiro com os seus perfis horários, receitas e rótulos.</p>
-                </div>
+            <!-- Cópia de Segurança (Exportar / Importar) - Expansível -->
+     <div class="bg-cream-50 rounded-3xl shadow-xs border border-cream-200 overflow-hidden">
+         <button type="button" onclick="toggleBackupPanel()" class="w-full p-5 flex items-center justify-between text-left active:bg-cream-100/60 transition">
+             <div>
+                 <h3 class="font-bold text-base text-ink-900">Cópia de Segurança (Backup)</h3>
+                 <p class="text-xs text-ink-500 mt-0.5">Toque para exportar ou importar os teus dados (.json)</p>
+             </div>
+             <svg id="backup-chevron" class="w-5 h-5 text-ink-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path>
+             </svg>
+         </button>
 
-                <div class="grid grid-cols-1 gap-2.5">
-                    <button onclick="exportDataJSON()" class="w-full py-3 px-4 bg-brand-50 hover:bg-brand-100 text-brand-600 font-bold text-sm rounded-2xl border border-brand-200 flex items-center justify-center gap-2 transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                        Exportar Cópia de Segurança (.json)
-                    </button>
+         <div id="backup-panel" class="hidden px-5 pb-5 pt-3 border-t border-cream-200 space-y-2.5">
+             <button type="button" onclick="exportDataJSON()" class="w-full py-3 px-4 bg-brand-50 hover:bg-brand-100 text-brand-600 font-bold text-sm rounded-2xl border border-brand-200 flex items-center justify-center gap-2 transition">
+                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                 Exportar Cópia de Segurança (.json)
+             </button>
 
-                    <label class="w-full py-3 px-4 bg-cream-100 hover:bg-cream-200/70 text-ink-700 font-bold text-sm rounded-2xl border border-cream-200 flex items-center justify-center gap-2 cursor-pointer transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-                        Restaurar Cópia (.json)
-                        <input type="file" id="import-file-input" accept=".json" class="hidden" onchange="importDataJSON(event)">
-                    </label>
-                </div>
+             <label class="w-full py-3 px-4 bg-cream-100 hover:bg-cream-200/70 text-ink-700 font-bold text-sm rounded-2xl border border-cream-200 flex items-center justify-center gap-2 cursor-pointer transition">
+                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                 Restaurar Cópia (.json)
+                 <input type="file" id="import-file-input" accept=".json" class="hidden" onchange="importDataJSON(event)">
+             </label>
+         </div>
+     </div>
+
+<!-- Exportar / Importar por tipo (Expansível) -->
+<div class="bg-cream-50 rounded-3xl shadow-xs border border-cream-200 overflow-hidden">
+    <button type="button" onclick="toggleTransferPanel()" class="w-full p-5 flex items-center justify-between text-left active:bg-cream-100/60 transition">
+        <div>
+            <h3 class="font-bold text-base text-ink-900">Exportar / Importar por tipo</h3>
+            <p class="text-xs text-ink-500 mt-0.5">Receitas, rótulos e registos (.json)</p>
+        </div>
+        <svg id="transfer-chevron" class="w-5 h-5 text-ink-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path>
+        </svg>
+    </button>
+
+    <div id="transfer-panel" class="hidden px-5 pb-5 pt-3 border-t border-cream-200 space-y-3">
+        <p class="text-xs text-ink-500">Guarde ficheiros nos Ficheiros do telemóvel e importe-os de volta se a aplicação falhar. Ao importar, o que já existe é mantido e os itens com o mesmo ID são substituídos.</p>
+
+        <div class="bg-cream-100/70 border border-cream-200 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold text-ink-900">📖 Receitas</span>
+                <span id="transfer-count-recipes" class="text-[11px] font-semibold text-ink-500">0</span>
             </div>
-
-            <!-- Exportar / Importar por tipo -->
-            <div class="bg-cream-50 rounded-3xl p-5 shadow-xs border border-cream-200 space-y-3">
-                <div>
-                    <h3 class="font-bold text-base text-ink-900">Exportar / Importar por tipo</h3>
-                    <p class="text-xs text-ink-500 mt-0.5">Guarde ficheiros nos Ficheiros do telemóvel e importe-os de volta se a aplicação falhar. Ao importar, o que já existe é mantido e os itens com o mesmo ID são substituídos.</p>
-                </div>
-                <div class="bg-cream-100/70 border border-cream-200 rounded-2xl p-3.5 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-sm font-bold text-ink-900">📖 Receitas</span>
-                        <span id="transfer-count-recipes" class="text-[11px] font-semibold text-ink-500">0</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="exportTyped('recipes')" class="py-2.5 px-3 bg-brand-50 hover:bg-brand-100 text-brand-600 font-bold text-xs rounded-xl border border-brand-200 flex items-center justify-center gap-1.5 transition active:scale-95">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg> Exportar
-                        </button>
-                        <label class="py-2.5 px-3 bg-cream-50 hover:bg-cream-200/70 text-ink-700 font-bold text-xs rounded-xl border border-cream-200 flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg> Importar
-                            <input type="file" accept=".json,application/json" class="hidden" onchange="importTyped(event, 'recipes')">
-                        </label>
-                    </div>
-                </div>
-                <div class="bg-cream-100/70 border border-cream-200 rounded-2xl p-3.5 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-sm font-bold text-ink-900">🏷️ Rótulos</span>
-                        <span id="transfer-count-foods" class="text-[11px] font-semibold text-ink-500">0</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="exportTyped('foods')" class="py-2.5 px-3 bg-brand-50 hover:bg-brand-100 text-brand-600 font-bold text-xs rounded-xl border border-brand-200 flex items-center justify-center gap-1.5 transition active:scale-95">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg> Exportar
-                        </button>
-                        <label class="py-2.5 px-3 bg-cream-50 hover:bg-cream-200/70 text-ink-700 font-bold text-xs rounded-xl border border-cream-200 flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg> Importar
-                            <input type="file" accept=".json,application/json" class="hidden" onchange="importTyped(event, 'foods')">
-                        </label>
-                    </div>
-                </div>
-                <div class="bg-cream-100/70 border border-cream-200 rounded-2xl p-3.5 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-sm font-bold text-ink-900">📊 Registos (glicemia, bolus, hidratos)</span>
-                        <span id="transfer-count-history" class="text-[11px] font-semibold text-ink-500">0</span>
-                    </div>
-                    <div class="flex items-center justify-between gap-2">
-                        <label for="export-history-period" class="text-xs font-semibold text-ink-700">Período a exportar</label>
-                        <select id="export-history-period" onchange="updateTransferInfo()" class="bg-cream-50 border border-cream-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-ink-900 focus:outline-none focus:border-brand-500">
-                            <option value="1">Hoje</option>
-                            <option value="7">Últimos 7 dias</option>
-                            <option value="14">Últimos 14 dias</option>
-                            <option value="30">Últimos 30 dias</option>
-                            <option value="90">Últimos 90 dias</option>
-                            <option value="0">Tudo</option>
-                        </select>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="exportTyped('history')" class="py-2.5 px-3 bg-brand-50 hover:bg-brand-100 text-brand-600 font-bold text-xs rounded-xl border border-brand-200 flex items-center justify-center gap-1.5 transition active:scale-95">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg> Exportar
-                        </button>
-                        <label class="py-2.5 px-3 bg-cream-50 hover:bg-cream-200/70 text-ink-700 font-bold text-xs rounded-xl border border-cream-200 flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg> Importar
-                            <input type="file" accept=".json,application/json" class="hidden" onchange="importTyped(event, 'history')">
-                        </label>
-                    </div>
-                </div>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="exportTyped('recipes')" class="py-2.5 px-3 bg-brand-50 hover:bg-brand-100 text-brand-600 font-bold text-xs rounded-xl border border-brand-200 flex items-center justify-center gap-1.5 transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg> Exportar
+                </button>
+                <label class="py-2.5 px-3 bg-cream-50 hover:bg-cream-200/70 text-ink-700 font-bold text-xs rounded-xl border border-cream-200 flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg> Importar
+                    <input type="file" accept=".json,application/json" class="hidden" onchange="importTyped(event, 'recipes')">
+                </label>
             </div>
+        </div>
 
-            <p class="text-center text-[11px] text-ink-400 px-4 pb-4">
-                Aviso Clínico: Esta aplicação é uma ferramenta auxiliar de cálculo pessoal. Confirme sempre os valores e siga as orientações da sua equipa médica.
-            </p>
+        <div class="bg-cream-100/70 border border-cream-200 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold text-ink-900">🏷️ Rótulos</span>
+                <span id="transfer-count-foods" class="text-[11px] font-semibold text-ink-500">0</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="exportTyped('foods')" class="py-2.5 px-3 bg-brand-50 hover:bg-brand-100 text-brand-600 font-bold text-xs rounded-xl border border-brand-200 flex items-center justify-center gap-1.5 transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg> Exportar
+                </button>
+                <label class="py-2.5 px-3 bg-cream-50 hover:bg-cream-200/70 text-ink-700 font-bold text-xs rounded-xl border border-cream-200 flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg> Importar
+                    <input type="file" accept=".json,application/json" class="hidden" onchange="importTyped(event, 'foods')">
+                </label>
+            </div>
+        </div>
+
+        <div class="bg-cream-100/70 border border-cream-200 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold text-ink-900">📊 Registos (glicemia, bolus, hidratos)</span>
+                <span id="transfer-count-history" class="text-[11px] font-semibold text-ink-500">0</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+                <label for="export-history-period" class="text-xs font-semibold text-ink-700">Período a exportar</label>
+                <select id="export-history-period" onchange="updateTransferInfo()" class="bg-cream-50 border border-cream-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-ink-900 focus:outline-none focus:border-brand-500">
+                    <option value="1">Hoje</option>
+                    <option value="7">Últimos 7 dias</option>
+                    <option value="14">Últimos 14 dias</option>
+                    <option value="30">Últimos 30 dias</option>
+                    <option value="90">Últimos 90 dias</option>
+                    <option value="0">Tudo</option>
+                </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="exportTyped('history')" class="py-2.5 px-3 bg-brand-50 hover:bg-brand-100 text-brand-600 font-bold text-xs rounded-xl border border-brand-200 flex items-center justify-center gap-1.5 transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg> Exportar
+                </button>
+                <label class="py-2.5 px-3 bg-cream-50 hover:bg-cream-200/70 text-ink-700 font-bold text-xs rounded-xl border border-cream-200 flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg> Importar
+                    <input type="file" accept=".json,application/json" class="hidden" onchange="importTyped(event, 'history')">
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+			
+			<!-- Conta & Sincronização Supabase -->
+<div class="bg-cream-50 rounded-3xl p-5 shadow-xs border border-cream-200 space-y-3">
+    <div class="flex items-center justify-between gap-2">
+        <div>
+            <h2 class="font-bold text-base text-ink-900">Conta & Sincronização</h2>
+            <p id="auth-status-text" class="text-xs text-ink-500 mt-0.5">Modo local (sem sessão iniciada)</p>
+        </div>
+        <span id="sync-badge" class="hidden text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-700/10 text-emerald-700">Sincronizado</span>
+    </div>
+
+    <!-- Formulário de Login / Registo -->
+    <div id="auth-logged-out-box" class="space-y-2.5">
+        <input type="email" id="auth-email" placeholder="O teu email"
+               class="w-full bg-cream-100/70 border border-cream-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-900 focus:outline-none focus:border-brand-500">
+        <input type="password" id="auth-password" placeholder="Palavra-passe (mín. 6 caracteres)"
+               class="w-full bg-cream-100/70 border border-cream-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-900 focus:outline-none focus:border-brand-500">
+        <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="piscoSignIn()" class="py-2.5 bg-brand-600 hover:bg-brand-700 text-cream-50 font-bold text-xs rounded-xl transition">
+                Iniciar Sessão
+            </button>
+            <button type="button" onclick="piscoSignUp()" class="py-2.5 bg-brand-50 hover:bg-brand-100 text-brand-600 border border-brand-200 font-bold text-xs rounded-xl transition">
+                Criar Conta
+            </button>
+        </div>
+    </div>
+
+    <!-- Área quando já está com sessão iniciada -->
+    <div id="auth-logged-in-box" class="hidden space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="syncToCloud(true)" class="py-2.5 bg-brand-600 hover:bg-brand-700 text-cream-50 font-bold text-xs rounded-xl transition">
+                ↑ Enviar p/ Nuvem
+            </button>
+            <button type="button" onclick="syncFromCloud(true)" class="py-2.5 bg-brand-50 hover:bg-brand-100 text-brand-600 border border-brand-200 font-bold text-xs rounded-xl transition">
+                ↓ Atualizar da Nuvem
+            </button>
+        </div>
+        <button type="button" onclick="piscoSignOut()" class="w-full py-2 bg-cream-100 hover:bg-cream-200 text-ink-700 font-semibold text-xs rounded-xl transition">
+            Terminar Sessão
+        </button>
+    </div>
+</div>
+			
         </section>
 
     </main>
@@ -4852,6 +4868,22 @@ function toggleInsulinsPanel() {
 document.addEventListener('DOMContentLoaded', () => {
     setTimeout(updateInsulinsSummaryUI, 200);
 });
+
+function toggleBackupPanel() {
+    const panel = document.getElementById('backup-panel');
+    const chevron = document.getElementById('backup-chevron');
+    if (!panel) return;
+    panel.classList.toggle('hidden');
+    if (chevron) chevron.classList.toggle('rotate-180');
+}
+
+function toggleTransferPanel() {
+    const panel = document.getElementById('transfer-panel');
+    const chevron = document.getElementById('transfer-chevron');
+    if (!panel) return;
+    panel.classList.toggle('hidden');
+    if (chevron) chevron.classList.toggle('rotate-180');
+}
 
     </script>
 </body>
