@@ -4838,6 +4838,12 @@ function toggleInsulinsPanel() {
     if (chevron) chevron.classList.toggle('rotate-180');
 }
 
+function updateInsulinsSummaryUI() {
+    const el = document.getElementById('insulins-summary');
+    if (!el) return;
+    el.textContent = `Bolus: ${getBolusPreset().name} • Basal: ${getBasalPreset().name}`;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     setTimeout(updateInsulinsSummaryUI, 200);
 });
