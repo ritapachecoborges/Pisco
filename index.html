@@ -4775,10 +4775,10 @@ function renderModesUI() {
             </div>`).join('');
 
         return `
-        <div class="rounded-3xl border p-4 space-y-3.5 ${isCurrent ? 'border-brand-500 bg-brand-50/40' : 'border-cream-200 bg-cream-100/40'}">
+       <div class="rounded-3xl border p-4 space-y-3.5 ${isCurrent ? 'border-brand-500 bg-brand-50/40' : 'border-cream-200 bg-cream-100/40'}">
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 flex-1">
-                    <input type="text" value="${m.name.replace(/"/g, '"')}"
+                    <input type="text" value="${escHtml(m.name)}"
                            onchange="updateModeName('${m.id}', this.value)"
                            class="bg-transparent border-b border-transparent focus:border-brand-500 font-extrabold text-base text-ink-900 focus:outline-none w-full py-0.5">
                     ${isCurrent ? `<span class="shrink-0 text-[10px] font-bold bg-brand-600 text-cream-50 px-2 py-0.5 rounded-full">Ativo</span>` : ''}
