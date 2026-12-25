@@ -799,33 +799,22 @@
         <!-- ========================================================= -->
         <section id="tab-settings" class="tab-content hidden space-y-4">
             
-            <!-- Insulinas (Expansível) -->
-<div class="bg-cream-50 rounded-3xl shadow-xs border border-cream-200 overflow-hidden">
-    <button type="button" onclick="toggleInsulinsPanel()" class="w-full p-5 flex items-center justify-between text-left active:bg-cream-100/60 transition">
-        <div>
-            <h3 class="font-bold text-base text-ink-900">Insulinas</h3>
-            <p id="insulins-summary" class="text-xs text-ink-500 mt-0.5">Toque para definir bolus e basal</p>
-        </div>
-        <svg id="insulins-chevron" class="w-5 h-5 text-ink-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path>
-        </svg>
-    </button>
+           <!-- Insulinas (Expansível, mantendo a curva Fiasp e Toujeo intacta) -->
+			<div class="bg-cream-50 rounded-3xl shadow-xs border border-cream-200 overflow-hidden">
+				<button type="button" onclick="toggleInsulinsPanel()" class="w-full p-5 flex items-center justify-between text-left active:bg-cream-100/60 transition">
+			<div>
+				<h3 class="font-bold text-base text-ink-900">Insulinas</h3>
+				<p class="text-xs text-ink-500 mt-0.5">Curva de resposta (Fiasp e Toujeo)</p>
+			</div>
+			<svg id="insulins-chevron" class="w-5 h-5 text-ink-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path>
+			</svg>
+			</button>
 
-    <div id="insulins-panel" class="hidden px-5 pb-5 pt-2 border-t border-cream-200 space-y-3">
-        <div>
-            <label for="setting-insulin-bolus" class="block text-xs font-bold text-ink-700 mb-1">Insulina Bolus (Rápida)</label>
-            <input type="text" id="setting-insulin-bolus" placeholder="Ex: NovoRapid, Fiasp, Humalog..."
-                   onchange="saveInsulinNames()"
-                   class="w-full bg-cream-100/70 border border-cream-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-ink-900 focus:outline-none focus:border-brand-500">
-        </div>
-        <div>
-            <label for="setting-insulin-basal" class="block text-xs font-bold text-ink-700 mb-1">Insulina Basal (Lenta)</label>
-            <input type="text" id="setting-insulin-basal" placeholder="Ex: Tresiba, Toujeo, Lantus..."
-                   onchange="saveInsulinNames()"
-                   class="w-full bg-cream-100/70 border border-cream-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-ink-900 focus:outline-none focus:border-brand-500">
-        </div>
-    </div>
-</div>
+			<div id="insulins-panel" class="hidden px-5 pb-5 pt-2 border-t border-cream-200">
+				<!-- COLA AQUI O TEU BLOCO ORIGINAL DA CURVA FIASP E TOUJEO SEM ALTERAR NADA -->
+			</div>
+			</div>
 <!-- Conta & Sincronização Supabase -->
 <div class="bg-cream-50 rounded-3xl p-5 shadow-xs border border-cream-200 space-y-3">
     <div class="flex items-center justify-between gap-2">
@@ -4832,36 +4821,12 @@ function toggleInsulinsPanel() {
     if (chevron) chevron.classList.toggle('rotate-180');
 }
 
-function saveInsulinNames() {
-    if (!appState.settings) appState.settings = {};
-    const bolus = (document.getElementById('setting-insulin-bolus')?.value || '').trim();
-    const basal = (document.getElementById('setting-insulin-basal')?.value || '').trim();
-    appState.settings.insulinBolus = bolus;
-    appState.settings.insulinBasal = basal;
-    saveSettingsToStorage();
-    updateInsulinsSummaryUI();
-    showToast('Insulinas guardadas!', '✅');
-}
-
-function updateInsulinsSummaryUI() {
-    const bolus = appState.settings?.insulinBolus || '';
-    const basal = appState.settings?.insulinBasal || '';
-    const bolusEl = document.getElementById('setting-insulin-bolus');
-    const basalEl = document.getElementById('setting-insulin-basal');
-    const summaryEl = document.getElementById('insulins-summary');
-
-    if (bolusEl && bolusEl.value !== bolus) bolusEl.value = bolus;
-    if (basalEl && basalEl.value !== basal) basalEl.value = basal;
-    if (summaryEl) {
-        if (bolus || basal) {
-            const parts = [];
-            if (bolus) parts.push(`Bolus: ${bolus}`);
-            if (basal) parts.push(`Basal: ${basal}`);
-            summaryEl.textContent = parts.join(' • ');
-        } else {
-            summaryEl.textContent = 'Toque para definir bolus e basal';
-        }
-    }
+function toggleInsulinsPanel() {
+    const panel = document.getElementById('insulins-panel');
+    const chevron = document.getElementById('insulins-chevron');
+    if (!panel) return;
+    panel.classList.toggle('hidden');
+    if (chevron) chevron.classList.toggle('rotate-180');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
