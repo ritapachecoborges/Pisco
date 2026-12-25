@@ -264,7 +264,7 @@
                         <div class="flex items-center justify-between mb-1 gap-1">
 						<label for="calc-glucose" class="block text-xs font-bold text-ink-700">Glicose Atual</label>
 						<div class="flex items-center gap-1">
-						<button type="button" id="btn-fetch-libre" onclick="fetchLibreGlucose()fetchLibreGlucose()"
+						<button type="button" id="btn-fetch-libre" onclick="fetchLibreGlucose()"
 						class="text-[10px] font-bold text-brand-600 bg-brand-50 hover:bg-brand-100 border border-brand-200 px-2 py-0.5 rounded-md transition flex items-center gap-1">
             <span>🔄 Sensor</span>
         </button>
@@ -883,7 +883,7 @@
          <div id="modes-container" class="space-y-3">
              <!-- Gerado via JS -->
          </div>
-     </div
+     </div>
 	 
             <!-- Cópia de Segurança (Exportar / Importar) - Expansível -->
      <div class="bg-cream-50 rounded-3xl shadow-xs border border-cream-200 overflow-hidden">
@@ -1355,13 +1355,6 @@
             }
         };
 		
-		function toggleInsulinsPanel() {
-    const panel = document.getElementById('insulins-panel');
-    const chevron = document.getElementById('insulins-chevron');
-    if (!panel) return;
-    panel.classList.toggle('hidden');
-    if (chevron) chevron.classList.toggle('rotate-180');
-}
 
         // Fração de insulina ainda ativa passados t minutos (modelo exponencial, pico e duração em minutos)
         function insulinRemainingFraction(elapsedMin, peakMin, endMin) {
@@ -1490,8 +1483,6 @@
                 document.getElementById('setting-dia').value = appState.settings.diaHours;
                 refreshInsulinSettingsUI();
 
-                renderScheduleLists();
-                renderBolusHistory();
                 renderMealList();
                 renderRecipesList();
                 renderFoodsList();
@@ -4457,16 +4448,6 @@ localStorage.setItem = function(key, value) {
     }
 })();
 
-// Verificar sessão ativa ao abrir a app
-(async function initSupabaseAuth() {
-    if (!sb) return;
-    const { data } = await sb.auth.getSession();
-    if (data && data.session) {
-        currentUser = data.session.user;
-        updateAuthUI();
-    }
-})();
-
 // =========================================================
 // LEITURA AUTOMÁTICA DO SENSOR LIBRE 2 PLUS (SUPABASE EDGE)
 // =========================================================
@@ -4848,14 +4829,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof recalculateBolus === 'function') recalculateBolus();
     }, 150);
 });
-
-function toggleInsulinsPanel() {
-    const panel = document.getElementById('insulins-panel');
-    const chevron = document.getElementById('insulins-chevron');
-    if (!panel) return;
-    panel.classList.toggle('hidden');
-    if (chevron) chevron.classList.toggle('rotate-180');
-}
 
 function toggleInsulinsPanel() {
     const panel = document.getElementById('insulins-panel');
