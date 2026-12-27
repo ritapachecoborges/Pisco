@@ -1460,18 +1460,21 @@
                 }
 
                 if (savedSettings) {
-                    const parsed = JSON.parse(savedSettings);
-                    appState.settings = {
-                        targetGlucose: parsed.targetGlucose ?? 100.0,
-                        diaHours: parsed.diaHours ?? 4.0,
-                        carbRatios: Array.isArray(parsed.carbRatios) && parsed.carbRatios.length ? parsed.carbRatios : [{ time: '00:00', value: 12.0 }],
-                        sensitivities: Array.isArray(parsed.sensitivities) && parsed.sensitivities.length ? parsed.sensitivities : [{ time: '00:00', value: 50.0 }],
-                        bolusInsulin: INSULIN_PRESETS.bolus[parsed.bolusInsulin] ? parsed.bolusInsulin : 'fiasp',
-                        basalInsulin: INSULIN_PRESETS.basal[parsed.basalInsulin] ? parsed.basalInsulin : 'toujeo'
-                    };
-                } else {
-                    saveSettingsToStorage();
-                }
+    const parsed = JSON.parse(savedSettings);
+    appState.settings = {
+        targetGlucose: parsed.targetGlucose ?? 100.0,
+        diaHours: parsed.diaHours ?? 4.0,
+        carbRatios: Array.isArray(parsed.carbRatios) && parsed.carbRatios.length ? parsed.carbRatios : [{ time: '00:00', value: 12.0 }],
+        sensitivities: Array.isArray(parsed.sensitivities) && parsed.sensitivities.length ? parsed.sensitivities : [{ time: '00:00', value: 50.0 }],
+        bolusInsulin: INSULIN_PRESETS.bolus[parsed.bolusInsulin] ? parsed.bolusInsulin : 'fiasp',
+        basalInsulin: INSULIN_PRESETS.basal[parsed.basalInsulin] ? parsed.basalInsulin : 'toujeo',
+        // <--- ADICIONA ESTAS 2 LINHAS:
+        modes: Array.isArray(parsed.modes) ? parsed.modes : [],
+        activeModeId: parsed.activeModeId || null
+    };
+} else {
+    saveSettingsToStorage();
+}
 
                 setCurrentTimeInBolusInput();
                 loadNotes();
